@@ -82,3 +82,9 @@ Each side has a **Rajya** line (four units) where its **Durg** (capital) sits, a
 Prototype engine, campaign and tests by Sarwam and Pon. New engine and renderer built with Claude.
 
 - `ROADMAP.md`: project progress as `- [x]` / `- [ ]` checklists (read by the Repo Command Center app). Keep current each session.
+
+## Publisher and support
+
+- **Publisher:** Medhaneeka Healthcare Private Limited, Nagpur, India — brand **Medhaneeka Games**
+- **Support email:** support@medhaneekahealthcare.in — use this one address everywhere: the Google Play listing (developer contact), the privacy policy, any in-game "Contact us" or credits screen, and replies to players.
+- **Website:** https://games.medhaneekahealthcare.in/ — the game's page and its privacy policy live there (privacy policy address: `https://games.medhaneekahealthcare.in/privacy-<game>.html`). Nothing about the game goes on the website before it is published on Google Play.
