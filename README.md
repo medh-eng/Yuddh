@@ -35,6 +35,7 @@ Read `DESIGN.md` (what the game is), `TASKS.md` (what is next), `CLAUDE.md` (wor
 | The Android app (Play Store APK/AAB) | `capacitor.config.ts`, `android/` (manifest: landscape + camera; MainActivity: immersive fullscreen; app/build.gradle: version from CI, signing from secrets); built by the `android` GitHub Actions workflow, instructions in `DESIGN.md` "Google Play" |
 | How a screen looks | `src/game/scenes/` (title, campaign, standing, battle, gallery), `src/game/cards/` (card faces, tokens), `src/game/theme.ts` |
 | Sideways-swipe strips (campaign map, gallery cards and faction names) | `src/game/ui/pan.ts` (`makePan`, `panHints`); tap handlers inside must check `pan.dragged()` |
+| The big fort card when a Durg is tapped | `src/game/ui/fortView.ts` (`fortOverlay`), face painted by `durgPortrait()` in `src/game/cards/paint.ts`; hooked in battle.ts `showFort` |
 | Art or sound | Drop masters in `art/source/{cards,battlefields,sfx}/`, run `npm run assets`, commit `public/assets/` and `src/assets/*.json` |
 
 ```

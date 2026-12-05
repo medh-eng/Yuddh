@@ -1,6 +1,10 @@
 # YUDDH — tasks
 
-*Updated at the end of each session (last: 16 Nov 2026). Design and rules: `DESIGN.md`.*
+*Updated at the end of each session (last: 5 Dec 2026). Design and rules: `DESIGN.md`.*
+
+## Done 5 Dec: tap a fort to see it large (Pon's request, shared with Swarajya and Battle Master)
+- Tapping either Durg opens a large fort card (`src/game/ui/fortView.ts`, `durgPortrait()` in paint.ts): the whole painting, uncropped, at its own shape (square or portrait), in the empire's frame, with name, faction · DURG and the walls bar below the art. Tap anywhere to close (an `inspect` overlay). Skipped while a card or unit is selected, after a target tap, during a drag or long press, so tap-to-attack the Durg is unchanged. Duel shows the right side's painting.
+- Checked at 1280×720 and 844×390 (First Throne: Pataliputra and Chandragupta's Camp), 0 console errors. 134 tests, typecheck, build clean.
 
 ## Done 16 Nov (later): story font, scrolling text, briefing Back
 - **Font**: it was NOT done before (history and briefing used Cormorant and shrank to 17). Now `FONT_STORY` = **Alegreya 500** (`@fontsource/alegreya`; italic 500 for sources/objectives, `INK.creamBright` text, line height 1.4, no letter spacing) for History, epilogue, chronicle, notice, briefing story and objective, end-screen lines, gallery descriptions, duel hints and the campaign place/year. Cinzel stays for titles and headings, Alegreya Sans for buttons and labels. Cormorant (`FONT_SERIF`) remains only for the title screen note, the defeat reason caption and the old AI-vs-AI preview.

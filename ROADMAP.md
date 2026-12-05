@@ -1,6 +1,6 @@
 # YUDDH: Rise of the Rajyas — Roadmap
 
-KARDS-style card game of ancient Indian empires. Web (live) and Google Play (Android via Capacitor). Updated 2026-11-24.
+KARDS-style card game of ancient Indian empires. Web (live) and Google Play (Android via Capacitor). Updated 2026-12-05.
 
 ## Done
 - [x] Engine, golden test and two rulesets
@@ -17,6 +17,7 @@ KARDS-style card game of ancient Indian empires. Web (live) and Google Play (And
 - [x] First-run Know your card screen
 - [x] Dharma-Kuta panel stays open until tapped
 - [x] How to play on the title screen
+- [x] Tap a fort to see its painting large
 
 ## Remaining
 - [ ] Check battle-screen font sizes on the test player's phone (needs device model and 3 screenshots)

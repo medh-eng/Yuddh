@@ -27,6 +27,7 @@ import { battlesWon, empireOfBattle, markBattleWon } from '../../campaign/campai
 import { EMPIRES as RENOWN_EMPIRES, standing, type Gain } from '../../meta/standing';
 import { foeLevel, setVeteranFoe, veteranFoe } from '../../campaign/difficulty';
 import { FONT_SERIF, FONT_STORY, INK, FONT_TITLE, FONT_BODY } from '../theme';
+import { fortOverlay } from '../ui/fortView';
 import { makePan, panBar } from '../ui/pan';
 import { view, type View } from '../view';
 import { audio, type Sfx, type Track } from '../audio';
@@ -183,6 +184,27 @@ export function battleScene(stage: Stage, exit: () => void, sc: Scenario = FIRST
 
   const durg: [DurgView, DurgView] = [new DurgView(0, sc.durgArt[0]), new DurgView(1, sc.durgArt[1])];
   s.addChild(durg[0], durg[1]);
+  // tap a fort to see its painting large (Pon, 5 Dec 2026) — unless the tap is choosing a target
+  for (const i of [0, 1] as const) {
+    durg[i].cursor = 'pointer';
+    durg[i].on('pointertap', () => {
+      if (pick || drag || overlay || performance.now() - targetTapAt < 700) return;
+      if (longPressFired && performance.now() - longPressFired < 700) return;
+      showFort(i);
+    });
+  }
+  function showFort(i: 0 | 1): void {
+    const p = shown.players[i];
+    hoverIdx = -1; layoutHand(); clearCombatPreview();
+    audio.play('click');
+    const v = fortOverlay({
+      artId: duel ? sideAt(i).durg : sc.durgArt[i], owner: i, empire: p.empire,
+      name: p.hq.name, faction: i === 0 && !duel ? EMPIRES[p.empire].name : p.faction, hp: p.hq.hp, maxHp: p.hq.maxHp
+    }, closeInspect);
+    s.addChild(v);
+    overlay = { kind: 'inspect', view: v };
+    syncPreview();
+  }
   /** duel: name the lanes and paint the Durgs for whoever is at the bottom now */
   function duelFrame(): void {
     if (!duel) return;
